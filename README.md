@@ -1,5 +1,10 @@
 # 海龟汤 · Turtle Soup Skill
 
+[![CI](https://github.com/solcat1007/haitao-puzzle/actions/workflows/ci.yml/badge.svg)](https://github.com/solcat1007/haitao-puzzle/actions/workflows/ci.yml)
+![Puzzles](https://img.shields.io/badge/puzzles-143-blue)
+![Dependencies](https://img.shields.io/badge/dependencies-zero-success)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 一个可直接用于 AI Agent（WorkBuddy / Claude 等）的**海龟汤（水平思考谜题）主持人技能包**：内置 **143 道带完整汤底**的谜题，支持「出题 → 是/不是/与此无关提问 → 逐级提示 → 揭底」的完整游戏流程。
 
 > 海龟汤是一种「情境推理」游戏：主持人只给出一个看似离奇的**汤面**，玩家通过只能回答「是 / 不是 / 与此无关」的问题，推理出背后的**汤底**（真相）。

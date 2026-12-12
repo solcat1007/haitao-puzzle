@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate 143 puzzles schema
+        run: |
+          python -c "
+          import json
+          with open('puzzles/puzzles.json', encoding='utf-8') as f:
+              data = json.load(f)
+          puzzles = data['puzzles']
+          assert len(puzzles) == 143, f'Expected 143 puzzles, got {len(puzzles)}'
+          for p in puzzles:
+              assert p.get('id') and p.get('surface') and p.get('solution'), f'Incomplete puzzle: {p}'
+              assert isinstance(p.get('hints'), list) and isinstance(p.get('key_facts'), list)
+          print('All 143 puzzles verified!')
+          "
+
+      - name: Smoke test puzzle_tools.py CLI
+        run: |
+          python puzzle_tools.py --stats
+          python puzzle_tools.py --list --difficulty 简单 --limit 5
+          python puzzle_tools.py --search 医院 --limit 3
+          python puzzle_tools.py --id 42 --hint 1
+          python puzzle_tools.py --easter
